@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Interactive guide to prevent stroke with science-backed tips & foods"/>
+  <meta name="keywords" content="stroke prevention, anti-stroke foods, healthy diet, lifestyle tips"/>
+  <meta name="author" content="StrokeShield"/>
+  <title>Stroke-Free Living | heart.html</title>
+
+  <!-- PWA basics -->
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiU3Ryb2tlRnJlZSBMdWJzIiwic3RhcnRfdXJsIjoiaGVhcnQuaHRtbCIsImRpc3BsYXkiOiJzdGFuZGFsb25lIn0="/>
+  <meta name="theme-color" content="#0d9488"/>
+
+  <style>
+    :root{
+      --teal:#0d9488;
+      --bg:#f0fdfa;
+      --text:#111827;
+      --radius:.75rem;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+    body{background:var(--bg);color:var(--text);line-height:1.7}
+    header{background:linear-gradient(135deg,var(--teal),#14b8a6);color:#fff;padding:2rem 1rem 4rem;text-align:center}
+    header h1{font-size:clamp(1.8rem,5vw,2.5rem)}
+    nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:20}
+    nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;list-style:none;padding:.5rem}
+    nav a{color:var(--teal);font-weight:600;padding:.5rem .75rem;border-radius:var(--radius);transition:.3s}
+    nav a:hover,nav a:focus{background:var(--teal);color:#fff}
+    main{max-width:1000px;margin:-2rem auto 2rem;padding:0 1rem}
+    section{background:#fff;margin:0 0 1.5rem;padding:1.5rem;border-radius:var(--radius);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+    section h2{color:var(--teal);margin-bottom:1rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .3s}
+    .card img{width:100%;height:160px;object-fit:cover}
+    .card h3{padding:.75rem;font-size:1.1rem}
+    .card:hover{transform:translateY(-4px)}
+    .quiz fieldset{border:none;margin-bottom:1rem}
+    .quiz label{display:block;padding:.5rem 0}
+    .quiz button{background:var(--teal);color:#fff;border:none;padding:.75rem 1.5rem;border-radius:var(--radius);cursor:pointer}
+    footer{background:#e5e7eb;text-align:center;padding:1rem;font-size:.9rem;color:#4b5563}
+    @media(max-width:480px){nav ul{flex-direction:column}}
+
+    /* Dark-mode toggle */
+    .theme-toggle{
+      position:fixed;
+      top:1rem;
+      right:1rem;
+      background:#fff;
+      border:1px solid #d1d5db;
+      padding:.5rem;
+      border-radius:50%;
+      cursor:pointer;
+      z-index:30;
+    }
+    [data-theme=dark]{
+      --bg:#111827;
+      --text:#f9fafb;
+    }
+    [data-theme=dark] header{
+      background:linear-gradient(135deg,#0f766e,#14b8a6);
+    }
+    [data-theme=dark] section,
+    [data-theme=dark] nav{
+      background:#1f2937;
+      color:#f9fafb;
+    }
+    [data-theme=dark] .theme-toggle{
+      background:#374151;
+      color:#fff;
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌗</button>
+
+  <header>
+    <h1>Stroke-Free Living</h1>
+    <p>Evidence-based tips & foods to lower stroke risk</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#tips">Tips</a></li>
+      <li><a href="#foods">Foods</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Tips Section -->
+    <section id="tips">
+      <h2>7 Golden Rules to Prevent Stroke</h2>
+      <ol>
+        <li><strong>Control Blood Pressure:</strong> Keep it under 120/80 mmHg. Reduce sodium, increase potassium-rich produce.</li>
+        <li><strong>Maintain Healthy Weight:</strong> Aim for a BMI 18.5–24.9. Every 5 kg lost lowers risk ~8 %.</li>
+        <li><strong>Exercise Daily:</strong> 30 min brisk walk or equivalent cuts stroke risk 27 %.</li>
+        <li><strong>Quit Smoking:</strong> Risk drops to that of a non-smoker within 5 years of quitting.</li>
+        <li><strong>Limit Alcohol:</strong> Max 1 drink/day for women, 2 for men.</li>
+        <li><strong>Manage Diabetes:</strong> Target HbA1c &lt; 7 % to protect blood vessels.</li>
+        <li><strong>Get Quality Sleep:</strong> 7–9 h/night; untreated sleep apnea triples stroke risk.</li>
+      </ol>
+    </section>
+
+    <!-- Foods Section -->
+    <section id="foods">
+      <h2>Stroke-Smart Foods & Veggies</h2>
+      <div class="grid">
+        <article class="card" onclick="showRecipe('salmon')">
+          <img src="https://i.pinimg.com/736x/63/cf/e9/63cfe945e5ea7cee56134b6af86bf7e6.jpg" alt="Salmon fillet">
+          <h3>Salmon – Omega-3 Power</h3>
+        </article>
+        <article class="card" onclick="showRecipe('spinach')">
+          <img src="https://i.pinimg.com/1200x/64/f0/0b/64f00b51b404609180f117536351ca9d.jpg" alt="Spinach">
+          <h3>Spinach – Folate & Magnesium</h3>
+        </article>
+        <article class="card" onclick="showRecipe('berries')">
+          <img src="https://i.pinimg.com/1200x/54/31/53/54315312309e6a53a71b4e66db58c017.jpg" alt="Blueberries">
+          <h3>Berries – Anthocyanins</h3>
+        </article>
+        <article class="card" onclick="showRecipe('walnuts')">
+          <img src="https://i.pinimg.com/1200x/7d/6e/ba/7d6eba1509e2091f2498e048e806dc20.jpg" alt="Walnuts">
+          <h3>Walnuts – Healthy Fats</h3>
+        </article>
+        <article class="card" onclick="showRecipe('avocado')">
+          <img src="https://i.pinimg.com/1200x/33/63/fb/3363fb419803df1a291b5b0447deaaf9.jpg" alt="Avocado">
+          <h3>Avocado – Potassium Boost</h3>
+        </article>
+        <article class="card" onclick="showRecipe('beetroot')">
+          <img src="https://i.pinimg.com/736x/79/73/d6/7973d639aec0b562365257d415dcb950.jpg" alt="Beetroot">
+          <h3>Beetroot – Nitric Oxide</h3>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Quiz -->
+    <section id="quiz">
+      <h2>Quick Stroke-Risk Quiz</h2>
+      <form class="quiz" onsubmit="return showResult(event)">
+        <fieldset>
+          <legend>1. How many portions of fruit & veg do you eat daily?</legend>
+          <label><input type="radio" name="q1" value="0"> 0–1</label>
+          <label><input type="radio" name="q1" value="1"> 2–3</label>
+          <label><input type="radio" name="q1" value="2"> 4+</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Do you smoke?</legend>
+          <label><input type="radio" name="q2" value="0"> Yes</label>
+          <label><input type="radio" name="q2" value="2"> No</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. How often do you exercise (30 min+)?</legend>
+          <label><input type="radio" name="q3" value="0"> Rarely</label>
+          <label><input type="radio" name="q3" value="1"> 1–2×/week</label>
+          <label><input type="radio" name="q3" value="2"> 3+×/week</label>
+        </fieldset>
+
+        <button type="submit">Get My Score</button>
+        <p id="scoreMsg" style="margin-top:1rem;font-weight:bold"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 StrokeShield • Built for prevention • All images Unsplash
+  </footer>
+
+  <dialog id="recipeDialog">
+    <button onclick="this.parentNode.close()">Close</button>
+    <div id="recipeContent"></div>
+  </dialog>
+
+  <script>
+    /* ----------  Dark / Light toggle  ---------- */
+    const toggleBtn = document.getElementById('theme-toggle');
+    toggleBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      if (html.hasAttribute('data-theme')) {
+        html.removeAttribute('data-theme');
+        toggleBtn.textContent = '🌗';
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        toggleBtn.textContent = '🌞';
+      }
+    });
+
+    /* ----------  Recipe pop-ups  ---------- */
+    const recipes = {
+      salmon: `
+        <h3>Omega-3 Salmon Bowl</h3>
+        <p><strong>Ingredients:</strong> 150 g salmon, 1 cup quinoa, 2 cups spinach, 1 tsp olive oil, lemon</p>
+        <p><strong>Steps:</strong> Grill salmon 4 min/side. Toss spinach & quinoa with olive oil. Top with salmon & lemon zest.</p>`,
+      spinach: `
+        <h3>Spinach & Berry Smoothie</h3>
+        <p>Blend: 1 cup spinach, ½ cup berries, 1 banana, 1 cup almond milk. Sip for 60 % daily folate.</p>`,
+      berries: `
+        <h3>Berry Compote</h3>
+        <p>Simmer 2 cups mixed berries with 1 tbsp chia seeds & 1 tsp honey until thick. Spoon over oatmeal.</p>`,
+      walnuts: `
+        <h3>Walnut Pesto</h3>
+        <p>Blend ½ cup walnuts, 1 cup basil, 1 garlic clove, 2 tbsp olive oil. Use on whole-grain pasta.</p>`,
+      avocado: `
+        <h3>Kiwi-Avocado Salad</h3>
+        <p>Cube 1 avocado & 2 kiwis, squeeze lime, sprinkle flaxseed—potassium & fiber powerhouse.</p>`,
+      beetroot: `
+        <h3>Beetroot Shot</h3>
+        <p>Juice 1 beetroot, 1 apple, 1 carrot. Drink pre-workout for nitric-oxide boost.</p>`
+    };
+
+    function showRecipe(item) {
+      const dlg = document.getElementById('recipeDialog');
+      document.getElementById('recipeContent').innerHTML = recipes[item];
+      dlg.showModal();
+    }
+
+    /* ----------  Quiz logic  ---------- */
+    function showResult(e) {
+      e.preventDefault();
+      const form = e.target;
+      let score = 0;
+      ['q1', 'q2', 'q3'].forEach(q => {
+        const val = form.elements[q].value;
+        if (val) score += +val;
+      });
+      const msg = document.getElementById('scoreMsg');
+      if (score >= 5) {
+        msg.textContent = 'Great job! Your habits are stroke-smart.';
+      } else if (score >= 3) {
+        msg.textContent = 'Good start—small tweaks can lower risk further.';
+      } else {
+        msg.textContent = 'High risk detected—consider the tips above & consult a doctor.';
+      }
+    }
+  </script>
+</body>
+</html>
